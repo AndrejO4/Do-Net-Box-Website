@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoNet/EmeggencyChannel</title>
+    <style>
+        /* Farby inšpirované plagátom: Tmavé pozadie a tyrkysové akcenty */
+        :root {
+            --dark-bg: #1a202c;
+            --accent-color: #00bcd4; /* Tyrkysová */
+            --light-text: #e2e8f0;
+            --success-color: #48bb78;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            background-color: #2d3748; /* Jemne svetlejší box */
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid var(--accent-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        /* Nový štýl pre obrázkové logo */
+        .logo-image {
+            max-width: 250px; /* Nastaví maximálnu šírku loga */
+            height: auto;
+            display: block; /* Uistí sa, že obrázok je blokový element pre správne centrovanie */
+            margin: 0 auto 5px auto; /* Vycentruje obrázok a pridá spodný okraj */
+        }
+
+        .tagline {
+            font-size: 0.9em;
+            color: #a0aec0;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #4a5568;
+            border-radius: 8px;
+            background-color: #4a5568;
+            color: var(--light-text);
+            box-sizing: border-box;
+            resize: vertical;
+            font-size: 1.1em;
+        }
+
+        textarea::placeholder {
+            color: #a0aec0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00a3b8;
+        }
+
+        .status-message {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--success-color);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+
+        .status-message .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="logo1.png" alt="DoNet Logo" class="logo-image">
+        
+        <div class="tagline">Notfall-Kommunikationskanal</div>
+        <p>Nutzen Sie dieses Feld nur für kritische Nachrichten (Gesundheit, Sicherheit, Heizung, Medikamente).</p>
+    </header>
+
+    <main>
+        <textarea id="emergencyMessage" placeholder="Beispiel: Ich benötige Medikamente, ich bin in der Hauptstraße 12. Meine Heizvorräte gehen zur Neige."></textarea>
+        
+        <button id="sendMessageButton">NOTFALLNACHRICHT SENDEN</button>
+
+        <div id="statusMessage" class="status-message">
+            <span class="icon">✅</span> Die Nachricht wurde an die anderen Boxen im lokalen DoNet-Netzwerk gesendet.
+        </div>
+    </main>
+</div>
+
+<script>
+    document.getElementById('sendMessageButton').addEventListener('click', function() {
+        const messageField = document.getElementById('emergencyMessage');
+        const statusDiv = document.getElementById('statusMessage');
+        
+        // Zabezpečí, že pole nie je prázdne
+        if (messageField.value.trim() === "") {
+            alert("Pred odoslaním napíšte správu.");
+            return;
+        }
+
+        // 1. Zobrazenie potvrdzujúcej správy
+        statusDiv.style.display = 'block';
+
+        // 2. Simulácia "odoslania" (vyčistenie poľa)
+        messageField.value = '';
+
+        // 3. Po 5 sekundách skryje správu, aby bol systém pripravený na ďalšie použitie
+        setTimeout(function() {
+            statusDiv.style.display = 'none';
+        }, 5000); 
+    });
+</script>
+
+</body>
+</html>
